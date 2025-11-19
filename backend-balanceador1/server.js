@@ -1,9 +1,8 @@
 const express = require('express');
 const os = require('os');
 const app = express();
-const PORT = 3000;
-
-// Middleware para logging
+require('dotenv').config();
+const PORT = process.env.PORT || 3000;
 app.use((req, res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
     next();
